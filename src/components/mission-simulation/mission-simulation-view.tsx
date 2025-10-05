@@ -10,7 +10,8 @@
  * @component MissionSimulationView
  * @description Renders the UI for the Mission Simulator, allowing users to specify parameters
  * like mission type, location, and duration. It handles the form submission, loading states,
- * and displays the simulation summary and generated synthetic data.
+ * and displays the simulation summary and generated synthetic data. It includes a fallback
+ * state to ensure it never crashes from missing data.
  *
  * @prop {void} - This component does not accept any props.
  *
@@ -43,6 +44,14 @@ const simulationSchema = z.object({
 
 type SimulationFormValues = z.infer<typeof simulationSchema>;
 
+/**
+ * A component to indicate the status of a simulated hardware module.
+ * @param {object} props - The component props.
+ * @param {string} props.name - The name of the hardware module (e.g., HRC, HPC).
+ * @param {'Online' | 'Offline' | 'Processing'} props.status - The current status.
+ * @param {string} props.connection - A description of the hardware connection.
+ * @returns {React.ReactElement} A visual indicator for hardware status.
+ */
 const HardwareStatusIndicator = ({ name, status, connection }: { name: string, status: 'Online' | 'Offline' | 'Processing', connection: string }) => (
     <div className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
         <div className="flex items-center gap-3">
@@ -61,7 +70,12 @@ const HardwareStatusIndicator = ({ name, status, connection }: { name: string, s
     </div>
 );
 
-
+/**
+ * The main view for the Mission Simulator.
+ * It contains the configuration form, status indicators, and results display.
+ * It gracefully handles loading and empty states to prevent runtime errors.
+ * @returns {React.ReactElement} The rendered mission simulation component.
+ */
 export function MissionSimulationView() {
     const [result, setResult] = useState<SimulateMissionOutput | null>(null);
     const [loading, setLoading] = useState(false);
@@ -78,6 +92,10 @@ export function MissionSimulationView() {
     
     const duration = form.watch('durationDays');
 
+    /**
+     * Handles the submission of the simulation form.
+     * @param {SimulationFormValues} data - The validated form data.
+     */
     const onSubmit = async (data: SimulationFormValues) => {
         setLoading(true);
         setResult(null);
