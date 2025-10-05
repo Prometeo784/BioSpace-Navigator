@@ -12,7 +12,7 @@
  * @returns {React.ReactElement} The rendered mission status card.
  */
 
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card"
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Separator } from "@/components/ui/separator"
 import { Shield, Signal, Thermometer, Zap } from "lucide-react"
 
@@ -46,6 +46,7 @@ export default function MissionStatusCard() {
     <Card>
       <CardHeader>
         <CardTitle className="font-headline">Mission Status: Orbit Node</CardTitle>
+        <CardDescription>Real-time telemetry from the station.</CardDescription>
       </CardHeader>
       <CardContent className="flex flex-col gap-4">
         <StatusItem
@@ -58,7 +59,7 @@ export default function MissionStatusCard() {
         <Separator />
         <StatusItem
           icon={<Zap className="text-yellow-400" />}
-          label="Radiation Levels"
+          label="Radiation"
           value="1.5"
           unit="mSv/day"
           colorClass="text-yellow-400"

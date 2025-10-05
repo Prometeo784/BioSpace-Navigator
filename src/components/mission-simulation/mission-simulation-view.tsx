@@ -20,17 +20,17 @@
 import { simulateMission, SimulateMissionOutput } from "@/ai/flows/simulate-mission";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Textarea } from "@/components/ui/textarea";
 import { useToast } from "@/hooks/use-toast";
-import { Loader2, TestTubeDiagonal } from "lucide-react";
+import { Loader2, TestTubeDiagonal, Satellite, Cpu, MemoryStick, Router } from "lucide-react";
 import { useState } from "react";
 import { useForm, Controller } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
+import { Slider } from "../ui/slider";
 
 /**
  * Zod schema for validating the simulation form data.
@@ -38,10 +38,29 @@ import { z } from "zod";
 const simulationSchema = z.object({
     missionType: z.enum(['plant-cultivation', 'microbiome-monitoring']),
     location: z.enum(['mars', 'iss', 'moon']),
-    durationDays: z.coerce.number().int().positive(),
+    durationDays: z.number().int().positive().min(1).max(365),
 });
 
 type SimulationFormValues = z.infer<typeof simulationSchema>;
+
+const HardwareStatusIndicator = ({ name, status, connection }: { name: string, status: 'Online' | 'Offline' | 'Processing', connection: string }) => (
+    <div className="flex items-center justify-between p-3 bg-muted/30 rounded-lg">
+        <div className="flex items-center gap-3">
+            {name === 'HRC' && <Cpu className="text-primary" />}
+            {name === 'HPC' && <Satellite className="text-primary" />}
+            {name === 'HPI' && <MemoryStick className="text-primary" />}
+            <div>
+                <p className="font-semibold">{name}</p>
+                <p className="text-xs text-muted-foreground">{connection}</p>
+            </div>
+        </div>
+        <div className="flex items-center gap-2">
+            <span className={`text-xs font-medium ${status === 'Online' ? 'text-green-400' : status === 'Processing' ? 'text-yellow-400' : 'text-red-500'}`}>{status}</span>
+            <div className={`w-2 h-2 rounded-full ${status === 'Online' ? 'bg-green-400' : status === 'Processing' ? 'bg-yellow-400 animate-pulse' : 'bg-red-500'}`} />
+        </div>
+    </div>
+);
+
 
 export function MissionSimulationView() {
     const [result, setResult] = useState<SimulateMissionOutput | null>(null);
@@ -56,13 +75,9 @@ export function MissionSimulationView() {
             durationDays: 30,
         },
     });
+    
+    const duration = form.watch('durationDays');
 
-    /**
-     * Handles the submission of the simulation form.
-     * It calls the `simulateMission` AI flow with the form data.
-     * @param {SimulationFormValues} data - The validated form data.
-     * @returns {Promise<void>}
-     */
     const onSubmit = async (data: SimulationFormValues) => {
         setLoading(true);
         setResult(null);
@@ -85,105 +100,152 @@ export function MissionSimulationView() {
     };
 
     return (
-        <div className="max-w-4xl mx-auto flex flex-col gap-8">
-            <Card>
-                <CardHeader>
-                    <CardTitle className="flex items-center gap-2 font-headline">
-                        <TestTubeDiagonal className="text-primary" />
-                        Mission Simulator
-                    </CardTitle>
-                    <CardDescription>
-                        Generate synthetic biological and environmental data under simulated space conditions.
-                    </CardDescription>
-                </CardHeader>
-                <CardContent>
-                    <form onSubmit={form.handleSubmit(onSubmit)} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 items-end">
-                        <div className="space-y-2">
-                            <Label htmlFor="missionType">Mission Type</Label>
-                            <Controller
-                                name="missionType"
-                                control={form.control}
-                                render={({ field }) => (
-                                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={loading}>
-                                        <SelectTrigger id="missionType">
-                                            <SelectValue placeholder="Select type" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="plant-cultivation">Plant Cultivation</SelectItem>
-                                            <SelectItem value="microbiome-monitoring">Microbiome Monitoring</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                )}
-                            />
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="location">Location</Label>
-                            <Controller
-                                name="location"
-                                control={form.control}
-                                render={({ field }) => (
-                                    <Select onValueChange={field.onChange} defaultValue={field.value} disabled={loading}>
-                                        <SelectTrigger id="location">
-                                            <SelectValue placeholder="Select location" />
-                                        </SelectTrigger>
-                                        <SelectContent>
-                                            <SelectItem value="mars">Mars</SelectItem>
-                                            <SelectItem value="iss">ISS</SelectItem>
-                                            <SelectItem value="moon">Moon</SelectItem>
-                                        </SelectContent>
-                                    </Select>
-                                )}
-                            />
-                        </div>
-                        <div className="space-y-2">
-                            <Label htmlFor="durationDays">Duration (Days)</Label>
-                            <Input id="durationDays" type="number" {...form.register('durationDays')} disabled={loading} />
-                        </div>
-
-                        <Button type="submit" className="w-full" disabled={loading}>
-                            {loading ? <Loader2 className="animate-spin" /> : "Run Simulation"}
-                        </Button>
-                    </form>
-                </CardContent>
-            </Card>
-
-            {/* Loading skeleton */}
-            {loading && (
-                <Card>
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
+            <div className="lg:col-span-1 flex flex-col gap-8">
+                 <Card>
                     <CardHeader>
-                        <CardTitle>Simulation in Progress...</CardTitle>
+                        <CardTitle className="flex items-center gap-2 font-headline">
+                            <TestTubeDiagonal className="text-primary" />
+                            Mission Simulator
+                        </CardTitle>
+                        <CardDescription>
+                            Configure and launch a new mission simulation.
+                        </CardDescription>
                     </CardHeader>
-                    <CardContent className="space-y-4">
-                        <Skeleton className="h-4 w-full" />
-                        <Skeleton className="h-4 w-3/4" />
-                        <Skeleton className="h-32 w-full" />
+                    <CardContent>
+                        <form onSubmit={form.handleSubmit(onSubmit)} className="flex flex-col gap-6">
+                            <div className="space-y-2">
+                                <Label htmlFor="missionType">Mission Type</Label>
+                                <Controller
+                                    name="missionType"
+                                    control={form.control}
+                                    render={({ field }) => (
+                                        <Select onValueChange={field.onChange} defaultValue={field.value} disabled={loading}>
+                                            <SelectTrigger id="missionType">
+                                                <SelectValue placeholder="Select type" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="plant-cultivation">Plant Cultivation</SelectItem>
+                                                <SelectItem value="microbiome-monitoring">Microbiome Monitoring</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    )}
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="location">Location</Label>
+                                <Controller
+                                    name="location"
+                                    control={form.control}
+                                    render={({ field }) => (
+                                        <Select onValueChange={field.onChange} defaultValue={field.value} disabled={loading}>
+                                            <SelectTrigger id="location">
+                                                <SelectValue placeholder="Select location" />
+                                            </SelectTrigger>
+                                            <SelectContent>
+                                                <SelectItem value="mars">Mars</SelectItem>
+                                                <SelectItem value="iss">ISS</SelectItem>
+                                                <SelectItem value="moon">Moon</SelectItem>
+                                            </SelectContent>
+                                        </Select>
+                                    )}
+                                />
+                            </div>
+                            <div className="space-y-2">
+                                <Label htmlFor="durationDays">Duration: {duration} Days</Label>
+                                <Controller
+                                    name="durationDays"
+                                    control={form.control}
+                                    render={({ field }) => (
+                                        <Slider
+                                            id="durationDays"
+                                            min={1}
+                                            max={365}
+                                            step={1}
+                                            value={[field.value]}
+                                            onValueChange={(value) => field.onChange(value[0])}
+                                            disabled={loading}
+                                        />
+                                    )}
+                                />
+                            </div>
+
+                            <Button type="submit" className="w-full" disabled={loading}>
+                                {loading ? <Loader2 className="animate-spin" /> : "Run Simulation"}
+                            </Button>
+                        </form>
                     </CardContent>
                 </Card>
-            )}
+                <Card>
+                    <CardHeader>
+                        <CardTitle className="font-headline">SPHMU Status</CardTitle>
+                        <CardDescription>Simulated hardware interconnections.</CardDescription>
+                    </CardHeader>
+                    <CardContent className="space-y-3">
+                       <HardwareStatusIndicator name="HRC" status={loading ? "Processing" : "Online"} connection="LIO @ 1 Mbps" />
+                       <div className="flex justify-center">
+                           <Router className="w-4 h-4 text-muted-foreground transform rotate-90"/>
+                       </div>
+                       <HardwareStatusIndicator name="HPC" status={loading ? "Processing" : "Online"} connection="PCIe @ 1 GB/s" />
+                        <div className="flex justify-center">
+                           <Router className="w-4 h-4 text-muted-foreground transform rotate-90"/>
+                       </div>
+                       <HardwareStatusIndicator name="HPI" status={loading ? "Processing" : "Online"} connection="External Link" />
+                    </CardContent>
+                </Card>
+            </div>
 
-            {/* Results display */}
-            {result && !loading && (
-                <div className="flex flex-col gap-8">
+            <div className="lg:col-span-2 flex flex-col gap-8">
+                {/* Loading skeleton */}
+                {loading && (
                     <Card>
                         <CardHeader>
-                            <CardTitle>Simulation Complete: {result.simulationId}</CardTitle>
-                            <CardDescription>{result.summary}</CardDescription>
+                            <CardTitle>Simulation in Progress...</CardTitle>
                         </CardHeader>
-                    </Card>
-                    <Card>
-                        <CardHeader>
-                            <CardTitle>Generated Synthetic Data</CardTitle>
-                        </CardHeader>
-                        <CardContent>
-                            <Textarea
-                                readOnly
-                                value={result.syntheticData}
-                                className="h-80 font-code bg-muted/50"
-                            />
+                        <CardContent className="space-y-4">
+                            <Skeleton className="h-4 w-full" />
+                            <Skeleton className="h-4 w-3/4" />
+                            <Skeleton className="h-64 w-full" />
                         </CardContent>
                     </Card>
-                </div>
-            )}
+                )}
+
+                {/* Results display */}
+                {result && !loading && (
+                    <div className="flex flex-col gap-8">
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Simulation Complete: {result.simulationId}</CardTitle>
+                                <CardDescription>{result.summary}</CardDescription>
+                            </CardHeader>
+                        </Card>
+                        <Card>
+                            <CardHeader>
+                                <CardTitle>Generated Synthetic Data</CardTitle>
+                                <CardDescription>CSV formatted data from the simulation run.</CardDescription>
+                            </CardHeader>
+                            <CardContent>
+                                <Textarea
+                                    readOnly
+                                    value={result.syntheticData}
+                                    className="h-96 font-code bg-muted/50 text-xs"
+                                />
+                            </CardContent>
+                        </Card>
+                    </div>
+                )}
+                 {!result && !loading && (
+                    <Card className="flex flex-col items-center justify-center h-full">
+                        <CardHeader className="text-center">
+                           <CardTitle>Awaiting Simulation</CardTitle>
+                           <CardDescription>Configure parameters and run a simulation to see results.</CardDescription>
+                        </CardHeader>
+                        <CardContent>
+                            <TestTubeDiagonal className="w-24 h-24 text-muted-foreground/20" />
+                        </CardContent>
+                    </Card>
+                )}
+            </div>
         </div>
     );
 }
