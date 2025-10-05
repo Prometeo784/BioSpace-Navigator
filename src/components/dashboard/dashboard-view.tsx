@@ -40,7 +40,7 @@ export function DashboardView({ setActiveView }: DashboardViewProps) {
     <div className="flex flex-col gap-8">
       {/* Top row of navigation cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
-        <Card className="flex flex-col justify-between">
+        <Card className="flex flex-col justify-between bg-card hover:bg-card/80 transition-colors">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-headline">
               <Atom className="text-primary" />
@@ -52,7 +52,7 @@ export function DashboardView({ setActiveView }: DashboardViewProps) {
             <Button onClick={() => setActiveView('interactions')}>Start Analysis</Button>
           </CardContent>
         </Card>
-        <Card className="flex flex-col justify-between">
+        <Card className="flex flex-col justify-between bg-card hover:bg-card/80 transition-colors">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-headline">
               <BrainCircuit className="text-primary" />
@@ -64,7 +64,7 @@ export function DashboardView({ setActiveView }: DashboardViewProps) {
             <Button onClick={() => setActiveView('knowledge')}>Query AI</Button>
           </CardContent>
         </Card>
-        <Card className="flex flex-col justify-between">
+        <Card className="flex flex-col justify-between bg-card hover:bg-card/80 transition-colors">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 font-headline">
               <Share2 className="text-primary" />

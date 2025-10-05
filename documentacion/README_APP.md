@@ -119,7 +119,7 @@ Sigue estos pasos para configurar y ejecutar el proyecto en un entorno de desarr
    ```
 
 3. **Configurar variables de entorno**:
-   Crea un archivo `.env` en la raíz del proyecto y añade las claves de API necesarias, como la de Google AI.
+   Crea un archivo `.env.local` en la raíz del proyecto y añade las claves de API necesarias, como la de Google AI.
    ```
    GEMINI_API_KEY=TU_API_KEY_AQUI
    ```

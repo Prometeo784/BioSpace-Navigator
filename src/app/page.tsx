@@ -68,7 +68,7 @@ export default function Home() {
       <AppSidebar setActiveView={setActiveView} activeView={activeView} />
       <SidebarInset>
         <AppHeader />
-        <main className="p-4 sm:p-6 lg:p-8">
+        <main className="p-4 sm:p-6 lg:p-8 bg-background">
           {renderView()}
         </main>
       </SidebarInset>
