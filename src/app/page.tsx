@@ -9,8 +9,9 @@ import { MolecularInteractionView } from '@/components/molecular-interaction/mol
 import { KnowledgeBaseView } from '@/components/knowledge-base/knowledge-base-view';
 import { GraphExplorerView } from '@/components/graph-explorer/graph-explorer-view';
 import MissionStatusCard from '@/components/dashboard/mission-status-card';
+import { MissionSimulationView } from '@/components/mission-simulation/mission-simulation-view';
 
-export type View = 'dashboard' | 'interactions' | 'knowledge' | 'graph' | 'mission';
+export type View = 'dashboard' | 'interactions' | 'knowledge' | 'graph' | 'mission' | 'simulation';
 
 export default function Home() {
   const [activeView, setActiveView] = useState<View>('dashboard');
@@ -25,6 +26,8 @@ export default function Home() {
         return <GraphExplorerView />;
       case 'mission':
         return <div className="max-w-4xl mx-auto"><MissionStatusCard /></div>;
+      case 'simulation':
+        return <MissionSimulationView />;
       case 'dashboard':
       default:
         return <DashboardView setActiveView={setActiveView} />;

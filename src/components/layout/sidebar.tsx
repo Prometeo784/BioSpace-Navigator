@@ -8,7 +8,7 @@ import {
   SidebarFooter,
 } from "@/components/ui/sidebar"
 import { Logo } from "@/components/icons/logo"
-import { Atom, BrainCircuit, LayoutDashboard, Satellite, Share2, Settings, LogOut } from "lucide-react"
+import { Atom, BrainCircuit, LayoutDashboard, Satellite, Share2, Settings, LogOut, TestTubeDiagonal } from "lucide-react"
 import type { View } from "@/app/page";
 
 type AppSidebarProps = {
@@ -75,6 +75,16 @@ export function AppSidebar({ setActiveView, activeView }: AppSidebarProps) {
             >
               <Satellite />
               <span>Mission Status</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              onClick={() => setActiveView('simulation')}
+              isActive={activeView === 'simulation'}
+              tooltip="Mission Simulation"
+            >
+              <TestTubeDiagonal />
+              <span>Simulation</span>
             </SidebarMenuButton>
           </SidebarMenuItem>
         </SidebarMenu>
