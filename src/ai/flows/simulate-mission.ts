@@ -2,15 +2,32 @@
 
 /**
  * @fileOverview A Genkit flow for simulating space missions and generating synthetic data.
+ * This file defines the logic for simulating missions based on specified parameters and
+ * returning generated data.
  *
- * - simulateMission - A function that runs the mission simulation.
- * - SimulateMissionInput - The input type for the simulateMission function.
- * - SimulateMissionOutput - The return type for the simulateMission function.
+ * @module ai/flows/simulate-mission
+ *
+ * @interface SimulateMissionInput - The input type for the simulateMission function.
+ * @property {('plant-cultivation' | 'microbiome-monitoring')} missionType - The type of mission to simulate.
+ * @property {('mars' | 'iss' | 'moon')} location - The location of the mission.
+ * @property {number} durationDays - The duration of the mission in days.
+ * @property {string[]} variables - Environmental variables to simulate.
+ *
+ * @interface SimulateMissionOutput - The return type for the simulateMission function.
+ * @property {string} simulationId - A unique identifier for the simulation.
+ * @property {string} status - The final status of the simulation.
+ * @property {string} summary - A summary of the simulation outcome.
+ * @property {string} syntheticData - The generated data in CSV format.
+ *
+ * @function simulateMission - An asynchronous function that runs the mission simulation.
  */
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
+/**
+ * The Zod schema for the input of the simulateMission flow.
+ */
 const SimulateMissionInputSchema = z.object({
   missionType: z.enum(['plant-cultivation', 'microbiome-monitoring']),
   location: z.enum(['mars', 'iss', 'moon']),
@@ -19,6 +36,9 @@ const SimulateMissionInputSchema = z.object({
 });
 export type SimulateMissionInput = z.infer<typeof SimulateMissionInputSchema>;
 
+/**
+ * The Zod schema for the output of the simulateMission flow.
+ */
 const SimulateMissionOutputSchema = z.object({
   simulationId: z.string().describe('A unique identifier for the simulation run.'),
   status: z.string().describe('The final status of the simulation.'),
@@ -31,12 +51,22 @@ const SimulateMissionOutputSchema = z.object({
 });
 export type SimulateMissionOutput = z.infer<typeof SimulateMissionOutputSchema>;
 
+/**
+ * A wrapper function that executes the simulateMissionFlow.
+ * This is the main entry point for running a mission simulation.
+ * @param {SimulateMissionInput} input - The parameters for the mission simulation.
+ * @returns {Promise<SimulateMissionOutput>} A promise that resolves to the simulation results.
+ */
 export async function simulateMission(
   input: SimulateMissionInput
 ): Promise<SimulateMissionOutput> {
   return simulateMissionFlow(input);
 }
 
+/**
+ * The Genkit prompt definition for the mission simulation.
+ * It defines the input, output, and the prompt template for the AI model.
+ */
 const prompt = ai.definePrompt({
   name: 'simulateMissionPrompt',
   input: {schema: SimulateMissionInputSchema},
@@ -56,6 +86,10 @@ const prompt = ai.definePrompt({
   `,
 });
 
+/**
+ * The Genkit flow for simulating a space mission.
+ * It takes mission parameters, calls the AI model via the prompt, and returns the generated synthetic data and summary.
+ */
 const simulateMissionFlow = ai.defineFlow(
   {
     name: 'simulateMissionFlow',

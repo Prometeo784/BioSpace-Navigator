@@ -1,5 +1,21 @@
 "use client";
 
+/**
+ * @fileOverview A view component for inferring molecular interactions from omics data.
+ * This component allows users to input omics data and uses AI to infer and explain potential interactions.
+ *
+ * @module components/molecular-interaction/molecular-interaction-view
+ *
+ * @component MolecularInteractionView
+ * @description Renders an interface for the Molecular Interaction Inference tool. Users can
+ * input omics data (or use sample data), run an analysis to infer interactions, and then
+ * request a scientific justification for the AI's findings.
+ *
+ * @prop {void} - This component does not accept any props.
+ *
+ * @returns {React.ReactElement} The rendered molecular interaction view.
+ */
+
 import { inferMolecularInteractions, InferMolecularInteractionsOutput } from "@/ai/flows/infer-molecular-interactions";
 import { explainableAIJustifications } from "@/ai/flows/explainable-ai-justifications";
 import { Button } from "@/components/ui/button";
@@ -24,6 +40,11 @@ export function MolecularInteractionView() {
   const [loadingJustification, setLoadingJustification] = useState(false);
   const { toast } = useToast();
 
+  /**
+   * Handles the form submission to infer molecular interactions.
+   * @param {FormData} formData - The form data containing the omics data.
+   * @returns {Promise<void>}
+   */
   const handleAction = async (formData: FormData) => {
     const data = formData.get('omicsData') as string;
     if (!data.trim()) {
@@ -52,6 +73,10 @@ export function MolecularInteractionView() {
     }
   };
 
+  /**
+   * Fetches a scientific justification for the inferred interactions from the AI.
+   * @returns {Promise<void>}
+   */
   const handleGetJustification = async () => {
     if (!result) return;
     setLoadingJustification(true);

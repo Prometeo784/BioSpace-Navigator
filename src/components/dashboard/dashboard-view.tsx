@@ -1,3 +1,19 @@
+/**
+ * @fileOverview The main dashboard view component for the BioSpace Navigator.
+ * This component displays an overview of the available tools and key information panels.
+ *
+ * @module components/dashboard/dashboard-view
+ *
+ * @component DashboardView
+ * @description Renders the main dashboard grid, including navigation cards to different
+ * application views (e.g., Molecular Interaction, Knowledge Base), and summary cards for
+ * analysis, mission status, and recent activity.
+ *
+ * @prop {function(View): void} setActiveView - A function to set the active view in the parent component.
+ *
+ * @returns {React.ReactElement} The rendered dashboard layout.
+ */
+
 import type { View } from "@/app/page";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -6,13 +22,23 @@ import AnalysisChartCard from "./analysis-chart-card";
 import MissionStatusCard from "./mission-status-card";
 import RecentActivityCard from "./recent-activity-card";
 
+/**
+ * @typedef {object} DashboardViewProps
+ * @property {function(View): void} setActiveView - Callback function to change the current view in the main application layout.
+ */
 type DashboardViewProps = {
   setActiveView: (view: View) => void;
 };
 
+/**
+ * The main dashboard component.
+ * @param {DashboardViewProps} props - The props for the component.
+ * @returns {React.ReactElement} The rendered dashboard view.
+ */
 export function DashboardView({ setActiveView }: DashboardViewProps) {
   return (
     <div className="flex flex-col gap-8">
+      {/* Top row of navigation cards */}
       <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
         <Card className="flex flex-col justify-between">
           <CardHeader>
@@ -52,6 +78,7 @@ export function DashboardView({ setActiveView }: DashboardViewProps) {
         </Card>
       </div>
 
+      {/* Second row with chart and mission status */}
       <div className="grid gap-8 lg:grid-cols-5">
         <div className="lg:col-span-3">
           <AnalysisChartCard />
@@ -60,6 +87,8 @@ export function DashboardView({ setActiveView }: DashboardViewProps) {
           <MissionStatusCard />
         </div>
       </div>
+
+      {/* Third row with recent activity */}
       <div>
         <RecentActivityCard />
       </div>

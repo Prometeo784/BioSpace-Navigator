@@ -1,3 +1,18 @@
+/**
+ * @fileOverview The main sidebar component for application navigation.
+ * This component provides links to the different views of the BioSpace Navigator.
+ *
+ * @module components/layout/sidebar
+ *
+ * @component AppSidebar
+ * @description Renders the main navigation sidebar with menu items for each application view.
+ *
+ * @prop {function(View): void} setActiveView - Callback to set the active view in the parent component.
+ * @prop {View} activeView - The currently active view.
+ *
+ * @returns {React.ReactElement} The rendered application sidebar.
+ */
+
 import {
   Sidebar,
   SidebarHeader,
@@ -11,11 +26,21 @@ import { Logo } from "@/components/icons/logo"
 import { Atom, BrainCircuit, LayoutDashboard, Satellite, Share2, Settings, LogOut, TestTubeDiagonal } from "lucide-react"
 import type { View } from "@/app/page";
 
+/**
+ * @typedef {object} AppSidebarProps
+ * @property {function(View): void} setActiveView - Function to update the active view.
+ * @property {View} activeView - The current active view.
+ */
 type AppSidebarProps = {
     setActiveView: (view: View) => void;
     activeView: View;
 };
 
+/**
+ * The main sidebar navigation component.
+ * @param {AppSidebarProps} props - The props for the component.
+ * @returns {React.ReactElement} The rendered sidebar.
+ */
 export function AppSidebar({ setActiveView, activeView }: AppSidebarProps) {
   return (
     <Sidebar>

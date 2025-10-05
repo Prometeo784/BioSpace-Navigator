@@ -1,5 +1,19 @@
 "use client"
 
+/**
+ * @fileOverview A card component that displays a bar chart for gene expression analysis.
+ * This component is used on the main dashboard to visualize sample experimental data.
+ *
+ * @module components/dashboard/analysis-chart-card
+ *
+ * @component AnalysisChartCard
+ * @description Renders a card containing a Recharts bar chart to display gene expression levels.
+ *
+ * @prop {void} - This component does not accept any props.
+ *
+ * @returns {React.ReactElement} The rendered card with the analysis chart.
+ */
+
 import { Bar, BarChart, CartesianGrid, XAxis, YAxis } from "recharts"
 import {
   Card,
@@ -14,6 +28,11 @@ import {
   ChartTooltipContent,
 } from "@/components/ui/chart"
 
+/**
+ * @const {object[]} chartData - Sample data for the gene expression chart.
+ * @property {string} gene - The name of the gene.
+ * @property {number} expression - The expression level of the gene.
+ */
 const chartData = [
   { gene: "Gene A", expression: 186 },
   { gene: "Gene B", expression: 305 },
@@ -23,6 +42,12 @@ const chartData = [
   { gene: "Gene F", expression: 214 },
 ]
 
+/**
+ * @const {object} chartConfig - Configuration for the chart's visual properties.
+ * @property {object} expression - Configuration for the 'expression' data key.
+ * @property {string} expression.label - The display label for the data.
+ * @property {string} expression.color - The color of the bar.
+ */
 const chartConfig = {
   expression: {
     label: "Expression",
@@ -30,6 +55,10 @@ const chartConfig = {
   },
 }
 
+/**
+ * The main component for the Gene Expression Analysis chart card.
+ * @returns {React.ReactElement} A card displaying a bar chart of gene expression data.
+ */
 export default function AnalysisChartCard() {
   return (
     <Card>

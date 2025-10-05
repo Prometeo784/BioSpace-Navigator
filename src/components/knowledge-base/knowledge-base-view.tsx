@@ -1,5 +1,20 @@
 "use client";
 
+/**
+ * @fileOverview A view component for querying the AI Knowledge Base.
+ * This component allows users to ask complex scientific questions and receive evidence-based answers.
+ *
+ * @module components/knowledge-base/knowledge-base-view
+ *
+ * @component KnowledgeBaseView
+ * @description Renders an interface for users to submit questions to the `augmentScientificUnderstanding` AI flow.
+ * It handles form submission, loading states, and displays the AI-generated answer.
+ *
+ * @prop {void} - This component does not accept any props.
+ *
+ * @returns {React.ReactElement} The rendered knowledge base query view.
+ */
+
 import { augmentScientificUnderstanding } from "@/ai/flows/augment-scientific-understanding";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -15,6 +30,12 @@ export function KnowledgeBaseView() {
   const [loading, setLoading] = useState(false);
   const { toast } = useToast();
 
+  /**
+   * Handles the form submission to ask a question to the AI.
+   * It calls the `augmentScientificUnderstanding` flow and manages the component's state.
+   * @param {FormData} formData - The form data containing the user's question.
+   * @returns {Promise<void>}
+   */
   const handleAction = async (formData: FormData) => {
     const question = formData.get('question') as string;
     if (!question.trim()) {
@@ -72,6 +93,7 @@ export function KnowledgeBaseView() {
         </CardContent>
       </Card>
 
+      {/* Loading skeleton */}
       {loading && (
         <Card>
           <CardHeader>
@@ -85,6 +107,7 @@ export function KnowledgeBaseView() {
         </Card>
       )}
 
+      {/* Result display */}
       {result && !loading && (
         <Card>
           <CardHeader>

@@ -1,3 +1,17 @@
+/**
+ * @fileOverview A custom hook for managing and displaying toast notifications.
+ * Inspired by the react-hot-toast library, this provides a simple API for creating
+ * dismissible toasts.
+ *
+ * @module hooks/use-toast
+ *
+ * @function useToast
+ * @description A hook that provides the current list of toasts and functions to add or dismiss them.
+ *
+ * @function toast
+ * @description A function to programmatically create and show a new toast notification.
+ */
+
 "use client"
 
 // Inspired by react-hot-toast library

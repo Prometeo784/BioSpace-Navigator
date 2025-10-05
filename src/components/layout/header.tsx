@@ -1,3 +1,17 @@
+/**
+ * @fileOverview The main application header component.
+ * This component includes the app title, a sidebar trigger for mobile, and a user profile dropdown.
+ *
+ * @module components/layout/header
+ *
+ * @component AppHeader
+ * @description Renders the sticky top header for the application.
+ *
+ * @prop {void} - This component does not accept any props.
+ *
+ * @returns {React.ReactElement} The rendered application header.
+ */
+
 import { SidebarTrigger } from "@/components/ui/sidebar"
 import { Button } from "@/components/ui/button"
 import {
@@ -8,12 +22,16 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu"
-import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar"
+import { Avatar, AvatarImage, AvatarFallback } from "@/components/ui/avatar"
 import { PlaceHolderImages } from "@/lib/placeholder-images"
 import { Logo } from "@/components/icons/logo"
 
+/**
+ * The main application header component.
+ * @returns {React.ReactElement} The rendered header.
+ */
 export function AppHeader() {
-  const userAvatar = PlaceHolderImages[0];
+  const userAvatar = PlaceHolderImages.find(img => img.id === 'user-avatar');
 
   return (
     <header className="sticky top-0 z-10 flex h-16 items-center gap-4 border-b bg-background/80 px-4 backdrop-blur-sm sm:px-6">
@@ -30,7 +48,7 @@ export function AppHeader() {
             <Button variant="ghost" className="relative h-8 w-8 rounded-full">
               <Avatar className="h-8 w-8">
                  {userAvatar && <AvatarImage src={userAvatar.imageUrl} alt={userAvatar.description} data-ai-hint={userAvatar.imageHint} />}
-                <AvatarFallback>SC</AvatarFallback>
+                <AvatarFallback>ER</AvatarFallback>
               </Avatar>
             </Button>
           </DropdownMenuTrigger>
